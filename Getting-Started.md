@@ -1,4 +1,4 @@
-BFF is a tool designed to help recognize brute force attacks on the web.  To get started download one of the pre-built binaries from the [release page](https://github.com/JamesOwenHall/bfp/releases) and place it on your server.  In your download, you'll find an executable named `bfp` (`bfp.exe` on Windows) as well as a configuration file named `config.json`.
+BFF is a tool designed to help recognize brute force attacks on the web.  To get started download one of the pre-built binaries from the [release page](https://github.com/JamesOwenHall/bfp/releases) and place it on your server.  In your download, you'll find an executable named `bff` (`bff.exe` on Windows) as well as a configuration file named `config.json`.
 
 ## Configuration
 
@@ -31,6 +31,6 @@ This configuration sets up BFF to track the three directions.  Notice that each 
 
 ## Using it in your App
 
-Before you can use BFF in your app, you need to download the API for the language you're using.  Refer to the `libs/` directory for the list of supported languages.  Download the API for your language to use it in your app.
+Before you can use BFF in your app, you need to download the API for the language you're using.
 
 All of the APIs differ in their own way to best fit the target language, but they all have expose a function named `hit`.  You call this function on every request that you want to track and it will return a boolean indicating if the request is safe or not.  What you do with a flagged request is up to you.  BFF does not enforce any countermeasures, it's merely a detection system.  The most common course of action is requiring the user to complete a CAPTCHA before processing the request.
