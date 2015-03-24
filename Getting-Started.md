@@ -1,4 +1,4 @@
-BFF is a tool designed to help recognize brute force attacks on the web.  To get started download one of the pre-built binaries from the [release page](https://github.com/JamesOwenHall/bfp/releases) and place it on your server.  In your download, you'll find an executable named `bff` (`bff.exe` on Windows) as well as a configuration file named `config.json`.
+BFF is a tool designed to help recognize brute force attacks on the web.  To get started download one of the pre-built binaries from the [release page](https://github.com/BruteForceFencer/bff/releases) and place it on your server.  In your download, you'll find an executable named `bff` (`bff.exe` on Windows) as well as a configuration file named `config.json`.
 
 ## Configuration
 
