@@ -21,3 +21,27 @@ The most important part of the configuration file is where you define your direc
 | `"max hits"` | number | Yes | The maximum number of allowed hits within the sliding window. |
 | `"clean up time"` | number | No | The duration between garbage collection sessions.  If unset, it will use the default of 5 seconds. |
 | `"max tracked"` | number | No | The maximum number of unique values to track.  If unset, there is no limit.  It is not recommended to use this option unless resource usage is very high.  BFF is capable of tracking millions of values without exhausting memory. |
+
+## Example
+
+```json
+{
+  "listen type": "unix",
+  "listen address": "/tmp/bff.sock",
+  "dashboard address": ":3000",
+  "directions": [
+    {
+      "name": "password",
+      "type": "string",
+      "window size": 10.2,
+      "max hits": 3
+    },
+    {
+      "name": "id",
+      "type": "int32",
+      "window size": 3,
+      "max hits": 3
+    }
+  ]
+}
+```
