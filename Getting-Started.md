@@ -1,36 +1,34 @@
-BFF is a tool designed to help recognize brute force attacks on the web.  To get started download one of the pre-built binaries from the [release page](https://github.com/BruteForceFencer/bff/releases) and place it on your server.  In your download, you'll find an executable named `bff` (`bff.exe` on Windows) as well as a configuration file named `config.json`.
+**Windows Users:** This page is for systems running a Unix-like operating system.
 
-## Configuration
+## Installation
 
-In order for BFF to detect attacks, it needs to know which data it should track.  Every different type of data you want to track is called a "direction".  The application tracks each direction independently and notifies your web app whenever any value in any direction is being abused.
+To get started using BFF, download one of the pre-build binaries for your system from the [release page](https://github.com/BruteForceFencer/bff/releases) and add the `bin` directory to your `PATH` variable.  Once that is setup, you can start BFF using the following command:
 
-The most common directions to track are usernames, passwords and IP addresses.  You can set these up by changing the "directions" array in the `config.json` file as follows.
+## Basic Usage
 
-      "directions": [
-        {
-          "name": "username",
-          "type": "string",
-          "window size": 10,
-          "max hits": 3
-        },
-        {
-          "name": "password",
-          "type": "string",
-          "window size": 3,
-          "max hits": 3
-        },
-        {
-          "name": "ip address",
-          "type": "string",
-          "window size": 10,
-          "max hits": 3
-        }
-      ]
+    $ bffctl start
+    The daemon has been launched.
 
-This configuration sets up BFF to track the three directions.  Notice that each direction has a setting for window size and max hits.  This defines how sensitive BFF will be to repeated requests.  For the username direction, we're saying that we allow up to 3 requests for a username in any 10 second window.  Similarly, we're saying that we want to allow no more than 3 requests in a 3 second window for the password direction.
+You use the BFF controller (`bffctl`) to start the daemon.  You can also use it to kill the daemon as follows.
 
-## Using it in your App
+    $ bffctl kill
+    The daemon has been killed.
 
-Before you can use BFF in your app, you need to download the API for the language you're using.
+## Using it in your Web App
 
-All of the APIs differ in their own way to best fit the target language, but they all have expose a function named `hit`.  You call this function on every request that you want to track and it will return a boolean indicating if the request is safe or not.  What you do with a flagged request is up to you.  BFF does not enforce any countermeasures, it's merely a detection system.  The most common course of action is requiring the user to complete a CAPTCHA before processing the request.
+Now that you know how to start and stop BFF, you can start it again and hook it up to your web application using the provided language libraries.  For this tutorial, we're going to use PHP, but there are libraries for other languages as well.
+
+Create a PHP file and add the following contents:
+
+```php
+require 'bff-php/lib.php';
+$bff = new BFF('unix', '/tmp/bff.sock');
+$valid = $bff->hit('password', 'foobar');
+var_dump($valid);
+```
+
+These four lines contain all of the code necessary to make sure that BFF is running properly.  The first line just includes the PHP library necessary to use BFF.  The second line allows us to connect to BFF on the Unix socket at `/tmp/bff.sock` (this is the default location for the socket).  Finally, we simulate a request by calling `$bff->hit();`.
+
+Copy the `bff-php` folder into the working directory and run your script 5 times.  If you ran them quickly enough, you should see that `$valid` gets the value of `false` on the last 2 requests.
+
+Congratulations, you have just created a page that monitors request activity to detect brute force attacks!
