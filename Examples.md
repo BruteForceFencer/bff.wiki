@@ -26,6 +26,27 @@ func main() {
 }
 ```
 
+### Java
+
+```java
+import java.io.IOException;
+import org.bruteforcefencer.Bff;
+
+class Demo {
+    public static void main(String[] args) {
+        try {
+            Bff b = new Bff("127.0.0.1", 4000);
+            boolean valid = b.hit("password", "abc0123");
+            System.out.println(valid);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+**Note:**  Due to Java's platform independent nature, only TCP sockets are supported.
+
 ### PHP
 
 ```php
