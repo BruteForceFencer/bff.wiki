@@ -54,6 +54,6 @@ class Demo {
 
 require 'bff/lib.php';
 $bff = new BFF('tcp', '127.0.0.1', 4000);
-$valid = $bff->Hit('password', 'abc0123');
+$valid = $bff->hit('password', 'abc0123');
 var_dump($valid);
 ```
