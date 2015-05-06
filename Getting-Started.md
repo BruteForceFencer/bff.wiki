@@ -1,18 +1,22 @@
-**Windows Users:** This page is for systems running a Unix-like operating system.
-
 ## Installation
 
-To get started using BFF, download one of the pre-build binaries for your system from the [release page](https://github.com/BruteForceFencer/bff/releases) and add the `bin` directory to your `PATH` variable.  Once that is setup, you can start BFF using the following command:
+To get started using BFF, download one of the pre-build binaries for your system from the [release page](https://github.com/BruteForceFencer/bff/releases).  The entire application is contained within what the downloaded folder.  No installation is required beyond downloading.
 
 ## Basic Usage
 
-    $ bffctl start
-    The daemon has been launched.
+On Mac OS X and Linux, type the following command in your shell (not including the '$'):
 
-You use the BFF controller (`bffctl`) to start the daemon.  You can also use it to kill the daemon as follows.
+    $ ./bff
 
-    $ bffctl kill
-    The daemon has been killed.
+On Windows, type this into the command prompt (not including the '$'):
+
+    $ .\bff.exe
+
+If all goes well, you should see the following message:
+
+    The server is running.
+
+This simple command starts the application BFF application server.  To quit the application, simply press Ctrl-C.  Running BFF this way is useful for development, but the application will quit if you close your terminal session.  Most operating systems have a ways starting applications as background processes.  On OS X and Linux, you may want to use the `screen` command.  Using these commands is beyond the scope of this tutorial, but there is plenty of documentation online.
 
 ## Using it in your Web App
 
